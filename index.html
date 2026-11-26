@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#080D16">
+<title>Min svenska klocka</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #080D16;
+  color: white;
+  font-family: Arial, sans-serif;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.clock {
+  width: 100%;
+  padding: 20px;
+}
+
+.weekday {
+  font-size: 6vw;
+  letter-spacing: 5px;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.date {
+  font-size: 3.5vw;
+  color: #B5C1D0;
+  letter-spacing: 2px;
+  margin-bottom: 55px;
+}
+
+.time {
+  font-size: 16vw;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (orientation: portrait) {
+  .weekday { font-size: 8vw; }
+  .date { font-size: 5vw; }
+  .time { font-size: 17vw; }
+}
+</style>
+</head>
+
+<body>
+<div class="clock">
+  <div class="weekday" id="weekday"></div>
+  <div class="date" id="date"></div>
+  <div class="time" id="time"></div>
+</div>
+
+<script>
+var days = [
+  "SÖNDAG", "MÅNDAG", "TISDAG",
+  "ONSDAG", "TORSDAG", "FREDAG",
+  "LÖRDAG"
+];
+
+var months = [
+  "JANUARI", "FEBRUARI", "MARS",
+  "APRIL", "MAJ", "JUNI",
+  "JULI", "AUGUSTI", "SEPTEMBER",
+  "OKTOBER", "NOVEMBER", "DECEMBER"
+];
+
+function updateClock() {
+  var now = new Date();
+
+  document.getElementById("weekday").innerHTML =
+    days[now.getDay()];
+
+  document.getElementById("date").innerHTML =
+    now.getDate() + " " +
+    months[now.getMonth()] + " " +
+    now.getFullYear();
+
+  var h = ("0" + now.getHours()).slice(-2);
+  var m = ("0" + now.getMinutes()).slice(-2);
+  var s = ("0" + now.getSeconds()).slice(-2);
+
+  document.getElementById("time").innerHTML =
+    h + ":" + m + ":" + s;
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
